@@ -5,7 +5,7 @@ name: CI
 # X.Y.Z on every release (gh release create vX.Y.Z), once the tests pass.
 #
 # Deploying is not done here: fikua-platform-iac pins the version in the
-# project's compose.yaml and Dependabot there proposes each new X.Y.Z
+# project's compose.yaml and Renovate there merges each new patch X.Y.Z
 # (ADR 0019).
 on:
   push:
@@ -21,20 +21,20 @@ permissions:
 
 jobs:
   test:
-    uses: fikua/fikua-ci-workflows/.github/workflows/go-ci.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/go-ci.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
     with:
       test-command: go test ./...
 
   gitleaks:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
-    uses: fikua/fikua-ci-workflows/.github/workflows/gitleaks.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/gitleaks.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
 
   sonar:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     permissions:
       contents: read
       pull-requests: read
-    uses: fikua/fikua-ci-workflows/.github/workflows/sonar.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/sonar.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -44,7 +44,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: fikua/fikua-ci-workflows/.github/workflows/image-release.yml@617baa88c2f37b53b84a9024f72298da1caa35cf  # v1.3.0
+    uses: fikua/fikua-ci-workflows/.github/workflows/image-release.yml@a8aab0a76c0be18c7fd860f2eb7eeaca07f01bac  # v1.4.0
     with:
       image: fikua-lab-idp
     secrets:
